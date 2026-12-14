@@ -1,0 +1,44 @@
+/* Q Bluefish · 蓝色大肥鱼 */
+body[data-useful-tools-theme="bluefish"] {
+  --ut-theme-art: url("__UT_THEME_SCENE__");
+  --ut-theme-sidebar-art: url("__UT_THEME_SIDEBAR__");
+  --ut-sidebar-cover-size: auto min(45%, 320px);
+  --ut-q-sidebar-art-position: 55% bottom;
+  --ut-q-sea: #3e5db8;
+  --ut-q-accent: #3e5db8;
+  --ut-q-accent-hover: #344fa0;
+  --ut-q-sea-hover: #344fa0;
+  --ut-q-selected: #dce5fc;
+  --ut-q-ink: #1f2a48;
+  --ut-q-base: #f7faff;
+  --ut-q-sidebar: #e6efff;
+  --ut-q-sidebar-caption: #46577b;
+  --ut-q-paper: rgba(247, 249, 255, .86);
+  --ut-q-art-wash: rgba(237, 242, 255, .12);
+  --ut-q-hero-wash: rgba(237, 242, 255, .04);
+  --ut-q-sidebar-wash: rgba(231, 238, 253, .76);
+  --ut-q-composer-fill: rgba(245, 248, 255, .95);
+}
+
+body[data-useful-tools-theme="bluefish"][data-ds-dark-theme] {
+  --ut-q-sea: #b5c8ff;
+  --ut-q-accent: #b5c8ff;
+  --ut-q-accent-hover: #d4dfff;
+  --ut-q-sea-hover: #d4dfff;
+  --ut-q-selected: #304363;
+  --ut-q-ink: #e8eeff;
+  --ut-q-base: #161e31;
+  --ut-q-surface: #1d2940;
+  --ut-q-raised: #253552;
+  --ut-q-sidebar: #1b2a42;
+  --ut-q-sidebar-caption: #bdcae8;
+  --ut-q-paper: rgba(22, 30, 49, .88);
+  --ut-q-art-wash: rgba(15, 24, 47, .59);
+  --ut-q-hero-wash: rgba(15, 24, 47, .49);
+  --ut-q-sidebar-wash: rgba(25, 37, 63, .83);
+  --ut-q-composer-fill: rgba(22, 30, 49, .95);
+  --dsw-alias-button-primary-fill: #b5c8ff;
+  --dsw-alias-button-primary-hover: #d4dfff;
+  --dsw-alias-button-info-fill: #3e5db8;
+  --dsw-alias-button-info-hover: #344fa0;
+}

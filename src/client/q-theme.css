@@ -1,0 +1,78 @@
+/* Shared skin surfaces. Native layout, controls and syntax colors stay with the shell. */
+body[data-useful-tools-theme] {
+  --ut-q-sidebar-gradient: linear-gradient(180deg, var(--ut-q-sidebar-wash), color-mix(in srgb, var(--ut-q-sidebar-wash) 97.5%, transparent) 48%, color-mix(in srgb, var(--ut-q-sidebar-wash) 92.5%, transparent));
+  --ut-q-panel-image: linear-gradient(var(--ut-q-paper), var(--ut-q-paper)), var(--ut-theme-art);
+  --dsw-alias-bg-base: var(--ut-q-base);
+  --dsw-alias-bg-layer-2: var(--ut-q-surface);
+  --dsw-alias-bg-layer-3: var(--ut-q-raised);
+  --dsw-alias-bg-l1: var(--ut-q-base);
+  --dsw-alias-bg-l2: var(--ut-q-surface);
+  --dsw-alias-bg-document-preview: var(--ut-q-raised);
+  --dsw-alias-bg-skeleton: var(--ut-q-selected);
+  --dsw-alias-bg-multi-select: var(--ut-q-selected);
+  --dsw-alias-label-primary: var(--ut-q-ink);
+  --dsw-alias-label-secondary: var(--ut-q-secondary);
+  --dsw-alias-label-tertiary: var(--ut-q-muted);
+  --dsw-alias-label-caption: var(--ut-q-muted);
+  --dsw-alias-menu-icon: var(--ut-q-secondary);
+  --dsw-alias-link: var(--ut-q-accent);
+  --dsw-alias-brand-primary: var(--ut-q-ink);
+  --dsw-alias-brand-primary-invert: var(--ut-q-ink);
+  --dsw-alias-brand-text: var(--ut-q-ink);
+  --dsw-alias-button-primary-fill: var(--ut-q-accent);
+  --dsw-alias-button-primary-hover: var(--ut-q-accent-hover);
+  --dsw-alias-button-info-fill: var(--ut-q-accent);
+  --dsw-alias-button-info-hover: var(--ut-q-accent-hover);
+  --dsw-alias-button-elevated-fill: var(--ut-q-surface);
+  --dsw-alias-button-floating-fill: var(--ut-q-surface);
+  --dsw-alias-button-ghost-active-hover: var(--ut-q-selected);
+  --dsw-alias-state-business-primary: var(--ut-q-accent);
+  --dsw-alias-state-business-tertiary: var(--ut-q-selected);
+  --dsw-specific-input-major: var(--ut-q-surface);
+  --dsw-specific-menu: var(--dsw-menu-surface-fill);
+  --dsw-alias-settings-card-fill: var(--ut-q-surface);
+  --dsw-alias-settings-card-stroke: var(--ut-q-line);
+  --dsw-focus-ring-color: var(--ut-q-accent);
+}
+
+/* The native roots own layout and scrolling. Every illustration layer is
+   decorative and ignores pointer events, so native clicks and drags pass through. */
+/* Both navigation surfaces fill their height for every preset and upload. */
+body[data-useful-tools-theme] [data-slot="sidebar"] > :first-child,
+body[data-useful-tools-theme] [data-shortcut-modal="settings"] > nav {
+  --dsw-alias-label-secondary: var(--ut-q-sidebar-caption);
+  --dsw-alias-label-tertiary: var(--ut-q-sidebar-caption);
+  --dsw-alias-label-caption: var(--ut-q-sidebar-caption);
+  --dsw-specific-sidebar-fill: var(--ut-q-sidebar);
+  --dsw-specific-sidebar-nav-item-hover: var(--ut-q-sidebar-hover);
+  --dsw-specific-sidebar-nav-item-active: var(--ut-q-selected);
+  --dsw-specific-sidebar-nav-item-active-accent: var(--ut-q-sidebar-active-accent);
+  background-color: var(--ut-q-sidebar);
+  background-image: var(--ut-q-sidebar-gradient), var(--ut-theme-sidebar-art, var(--ut-theme-art));
+  background-position: center, var(--ut-q-sidebar-art-position, right center);
+  background-size: 100% 100%, var(--ut-sidebar-cover-size, cover);
+  background-repeat: no-repeat;
+}
+body[data-useful-tools-theme] [data-slot="sidebar.workspaces"] [data-row-key^="session:"][aria-selected="true"] {
+  background: var(--ut-q-selected);
+  box-shadow: inset 3px 0 var(--ut-q-accent);
+  border-radius: 10px;
+}
+body[data-useful-tools-theme] [data-slot="main.conversation"] > [data-phase] {
+  --ut-q-canvas-wash: radial-gradient(ellipse at 18% 0%, var(--ut-q-sky-glow), transparent 65%), radial-gradient(ellipse at 90% 10%, var(--ut-q-sand-glow), transparent 58%), linear-gradient(var(--ut-q-art-wash), var(--ut-q-art-wash));
+  --ut-q-canvas-image: var(--ut-q-canvas-wash), var(--ut-theme-art);
+  /* Fixed backgrounds use the viewport; cover it at every window size. The
+     composer fade inherits this size to keep both copies of the art aligned. */
+  --ut-q-canvas-size: 100% 100%, 100% 100%, 100% 100%, cover;
+  position: relative;
+  isolation: isolate;
+  background-color: var(--ut-q-base);
+  background-image: var(--ut-q-canvas-image);
+  background-position: center, center, center, right bottom;
+  background-size: var(--ut-q-canvas-size);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+body[data-useful-tools-theme] [data-slot="main.conversation"] > [data-phase="hero"] {
+  --ut-q-canvas-wash: radial-gradient(ellipse at 18% 0%, var(--ut-q-sky-glow), transparent 68%), radial-gradient(ellipse at 90% 12%, var(--ut-q-sand-glow), transparent 60%), linear-gradient(180deg, transparent 0%, var(--ut-q-hero-wash) 55%, var(--ut-q-art-wash) 100%);
+}

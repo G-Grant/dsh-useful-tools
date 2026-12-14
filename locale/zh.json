@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "有用的插件集合",
-    "description": "Worktree 管理：在空白会话中选择基础分支与运行环境，创建隔离的 git worktree，并在会话头部合并、删除与自动清理。"
+    "description": "主题皮肤预览切换、长文本转附件开关，自动将已有 Worktree 归入工作区子目录。"
   }
 }

@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Useful tools",
-    "description": "Worktree manager: pick a base branch and environment in a blank session, create an isolated git worktree, then merge, delete or auto-clean from the session header."
+    "description": "Preview and switch theme skins, toggle long-text-as-attachment, and show existing Worktrees as workspace subdirectories."
   }
 }

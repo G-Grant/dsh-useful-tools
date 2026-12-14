@@ -73,9 +73,30 @@ const CLIENT_EXTERNALS: readonly string[] = [
   '@deepseek-ai/dsh-client-ui-primitives',
 ]
 
+const CSS_TEXT_PREFIX = '\0useful-tools-css-text:'
+const CSS_TEXT_SUFFIX = '?text'
+
+function cssText(pluginId: string): Plugin {
+  return {
+    name: 'dsh-css-text',
+    resolveId(source, importer) {
+      if (!source.endsWith('.css')) return null
+      const base = importer !== undefined ? join(dirname(importer), source) : source
+      return CSS_TEXT_PREFIX + base + CSS_TEXT_SUFFIX
+    },
+    async load(id) {
+      if (!id.startsWith(CSS_TEXT_PREFIX)) return null
+      const fileId = id.slice(CSS_TEXT_PREFIX.length, -CSS_TEXT_SUFFIX.length)
+      this.addWatchFile(fileId)
+      const source = await readFile(fileId, 'utf8')
+      return `export default ${JSON.stringify(source)};\n/* ${pluginId} */`
+    },
+  }
+}
+
 export default defineConfig({
   name: `${PLUGIN_ID}/client`,
-  entry: { client: 'src/client/index.ts' },
+  entry: { client: 'src/client/index.tsx' },
   // The browser bundle lands beside the tsc host output in lib/; clean must
   // stay off or tsdown would wipe the host half.
   outDir: 'lib',
@@ -87,7 +108,7 @@ export default defineConfig({
   sourcemap: true,
   external: [...CLIENT_EXTERNALS],
   noExternal: (id: string) => (CLIENT_EXTERNALS.includes(id) ? undefined : true),
-  plugins: [cssModulesInline(PLUGIN_ID)],
+  plugins: [cssModulesInline(PLUGIN_ID), cssText(PLUGIN_ID)],
   outputOptions: {
     entryFileNames: 'client.js',
     banner: `window.__ModuleLoader__.load({ id: ${JSON.stringify(PLUGIN_ID)}, factory: (require) => {`,
