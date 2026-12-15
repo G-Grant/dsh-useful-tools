@@ -8,6 +8,7 @@ import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
 import type {} from '@deepseek-ai/dsh-client-locale/client'
 import type { SettingsValue } from './config.ts'
 import { installPastedText } from './features/pasted-text.tsx'
+import { installSessionModelIcon } from './features/session-model-icon.tsx'
 import { installThinkingPhrases } from './features/thinking-phrases.ts'
 import { showWorktreesAsSubdirectories } from './features/workspace-tree.ts'
 import { en, zh, type SettingsKey } from './locales.ts'
@@ -23,7 +24,7 @@ declare module '@deepseek-ai/dsh-client-ui-slots' {
 const NS = 'useful-tools'
 const PLUGIN_ENTRY_ID = 'dsh-useful-tools'
 
-export const inject = ['slots', 'uiWorkspace', 'locale', 'configForms']
+export const inject = ['slots', 'uiWorkspace', 'locale', 'configForms', 'sessions']
 
 export function apply(ctx: ClientContext): void {
   showWorktreesAsSubdirectories(ctx)
@@ -31,6 +32,7 @@ export function apply(ctx: ClientContext): void {
   const form = ctx.configForms.get<SettingsValue>(PLUGIN_ENTRY_ID)
 
   ctx.effect(() => installTheme(form), 'useful-tools: theme skins')
+  installSessionModelIcon(ctx)
   ctx.effect(() => installThinkingPhrases(), 'useful-tools: thinking phrases')
   ctx.effect(() => installPastedText({
     ctx,
