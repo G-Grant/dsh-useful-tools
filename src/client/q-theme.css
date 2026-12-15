@@ -76,3 +76,12 @@ body[data-useful-tools-theme] [data-slot="main.conversation"] > [data-phase] {
 body[data-useful-tools-theme] [data-slot="main.conversation"] > [data-phase="hero"] {
   --ut-q-canvas-wash: radial-gradient(ellipse at 18% 0%, var(--ut-q-sky-glow), transparent 68%), radial-gradient(ellipse at 90% 12%, var(--ut-q-sand-glow), transparent 60%), linear-gradient(180deg, transparent 0%, var(--ut-q-hero-wash) 55%, var(--ut-q-art-wash) 100%);
 }
+
+/* Disable DSH's native home "pixel whale" decoration. A click on blank home
+   space replays a full-viewport canvas animation (20736 arc fills per frame at
+   24fps for 5.7s) that saturates the renderer, freezing the whole window, and
+   paints a native whale over the custom background. Removing the canvas stops
+   both: with zero size the renderer never loads the atlas or starts a frame. */
+body[data-useful-tools-theme] [data-home-whale] {
+  display: none !important;
+}

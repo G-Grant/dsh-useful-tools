@@ -71,6 +71,9 @@ function rewrite(node: Text): void {
   for (const dialect of DIALECTS) {
     const matched = matchPrefix(value, dialect)
     if (matched === undefined) continue
+    // 只替换原始文案。若文本已是轮换短句则跳过——否则改写会触发观察器、
+    // 观察器又按短句长度换出另一句，形成永不收敛的重写回环（CPU 100% 卡死）。
+    if (matched !== dialect.original) continue
     const next = phraseAt(dialect.phrases, matched.length) + value.slice(matched.length)
     if (next === value) return
     node.nodeValue = next
