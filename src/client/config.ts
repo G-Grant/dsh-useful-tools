@@ -1,4 +1,4 @@
-export const THEME_IDS = ['snow', 'bloom', 'lake', 'bluefish'] as const
+export const THEME_IDS = ['snow', 'lake', 'inuyasha'] as const
 export type ThemeId = (typeof THEME_IDS)[number]
 
 /** Settings owned by this plugin; booleans are on unless explicitly disabled. */

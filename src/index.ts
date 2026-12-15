@@ -12,10 +12,10 @@ import { registerWorktreeWorkspaces, type WorkspaceRegistrar } from './discover-
 export const name = 'dsh-useful-tools'
 export const inject = []
 
-export const THEME_IDS = ['snow', 'bloom', 'lake', 'bluefish'] as const
+export const THEME_IDS = ['snow', 'lake', 'inuyasha'] as const
 export type ThemeId = (typeof THEME_IDS)[number]
 /** Retired ids kept readable so an existing profile can load and fall back to snow. */
-const RETIRED_THEME_IDS = ['ocean'] as const
+const RETIRED_THEME_IDS = ['ocean', 'bloom', 'bluefish', 'energy-clash'] as const
 type StoredThemeId = ThemeId | (typeof RETIRED_THEME_IDS)[number]
 
 export interface Config {
@@ -28,7 +28,8 @@ export interface Config {
 /** Schemastery resolves defaults and projects volatile fields into settings live. */
 export const Config: z = z.object({
   qThemeId: z.union([
-    z.const('snow'), z.const('bloom'), z.const('lake'), z.const('bluefish'), z.const('ocean'),
+    ...THEME_IDS.map(id => z.const(id)),
+    ...RETIRED_THEME_IDS.map(id => z.const(id)),
   ]).default('snow').volatile(),
   pastedTextEnabled: z.boolean().default(true).volatile(),
 })
@@ -44,7 +45,7 @@ function readVolatile<T>(value: Volatile<T> | T | undefined): T | undefined {
 /** Reject invalid field values before defaults can hide them. */
 export function validateConfig(config: Config): void {
   const skin = readVolatile(config.qThemeId)
-  if (skin !== undefined && skin !== 'ocean' && !THEME_IDS.includes(skin)) {
+  if (skin !== undefined && !(THEME_IDS as readonly string[]).includes(skin) && !(RETIRED_THEME_IDS as readonly string[]).includes(skin)) {
     throw new Error(`UsefulToolsConfig: "qThemeId" must be one of ${THEME_IDS.join(', ')}`)
   }
   const enabled = readVolatile(config.pastedTextEnabled)

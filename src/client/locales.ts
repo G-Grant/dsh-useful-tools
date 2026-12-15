@@ -1,5 +1,5 @@
 const zh = {
-  'settings.title': '插件配置',
+  'settings.title': '工具集合',
   'settings.themes': '主题皮肤',
   'settings.themesHint': '点击预览图切换皮肤，立即生效。',
   'settings.selected': '使用中',
@@ -10,18 +10,16 @@ const zh = {
   'settings.saveFailed': '保存失败，请重试。',
   'theme.snow': '雪林',
   'theme.snow.description': '雾雪松林、留白与清透的冷灰蓝。',
-  'theme.bloom': '花野',
-  'theme.bloom.description': '奶油色天空下的虞美人草坡，柔和暖色。',
   'theme.lake': '湖山',
   'theme.lake.description': '暮色雪山、翡翠湖面与松林倒影。',
-  'theme.bluefish': '蓝色大肥鱼',
-  'theme.bluefish.description': '晴空、海面与明亮的蓝色调。',
+  'theme.inuyasha': '犬夜叉',
+  'theme.inuyasha.description': '蓝天白云、樱花草地，明亮通透的青蓝色调。',
 } as const
 
 export type SettingsKey = keyof typeof zh
 
 export const en: Record<SettingsKey, string> = {
-  'settings.title': 'Plugin settings',
+  'settings.title': 'Toolbox',
   'settings.themes': 'Theme skins',
   'settings.themesHint': 'Click a preview to switch skins. Changes apply immediately.',
   'settings.selected': 'In use',
@@ -32,12 +30,10 @@ export const en: Record<SettingsKey, string> = {
   'settings.saveFailed': 'Could not save. Please try again.',
   'theme.snow': 'Snow Pines',
   'theme.snow.description': 'Snow-dusted pines, open whitespace and airy blue-grays.',
-  'theme.bloom': 'Poppy Field',
-  'theme.bloom.description': 'Poppies on a meadow under a cream sky, soft warm tones.',
   'theme.lake': 'Alpine Lake',
   'theme.lake.description': 'Twilight peaks, an emerald lake and reflected pine forest.',
-  'theme.bluefish': 'Bluefish',
-  'theme.bluefish.description': 'Clear skies, sea and bright blue tones.',
+  'theme.inuyasha': 'Inuyasha',
+  'theme.inuyasha.description': 'Blue sky, blossoms and meadow in bright, airy teal-blue tones.',
 }
 
 export { zh }

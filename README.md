@@ -4,23 +4,24 @@ DeepSeek Harness 插件：主题皮肤切换、长文本转附件，以及将已
 
 ## 设置
 
-在「设置 → 插件配置」中：
+在「设置 → 工具集合」中：
 
-- **主题皮肤**：每套皮肤都有预览图，点击即可切换并立即生效。内置「雪林」「花野」「湖山」和「蓝色大肥鱼」，默认使用浅色的「雪林」。
+- **主题皮肤**：每套皮肤都有预览图，点击即可切换并立即生效。内置「雪林」「湖山」和「犬夜叉」，默认使用浅色的「雪林」。
 - **长文本转附件**：默认开启。粘贴超过 1000 字或 15 行的文本时，自动转为 TXT 附件。
 
 | 配置项 | 默认值 | 说明 |
 | --- | --- | --- |
-| `qThemeId` | `snow` | 当前皮肤：`snow`（雪林）、`bloom`（花野）、`lake`（湖山）或 `bluefish`（蓝色大肥鱼） |
+| `qThemeId` | `snow` | 当前皮肤：`snow`（雪林）、`lake`（湖山）或 `inuyasha`（犬夜叉） |
 | `pastedTextEnabled` | `true` | 是否将长文本粘贴转为附件 |
 
 ## 主题素材
 
-「雪林」「花野」「湖山」的背景照片来自 [Unsplash](https://unsplash.com/license)，已随插件离线打包：
+「雪林」「湖山」的背景照片来自 [Unsplash](https://unsplash.com/license)，已随插件离线打包：
 
 - 雪林：[雾雪松林](https://images.unsplash.com/photo-1491002052546-bf38f186af56)
-- 花野：[Henry Be · 虞美人草坡](https://unsplash.com/photos/orange-flowers-IicyiaPYGGI)
 - 湖山：[暮色湖山](https://images.unsplash.com/photo-1493246507139-91e8fad9978e)
+
+「犬夜叉」使用用户提供的图片素材，已随插件离线打包。
 
 ## 自动归组
 
