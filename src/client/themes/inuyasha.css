@@ -1,12 +1,12 @@
 /* Sakura Sky: blue sky, blossoms and meadow behind airy teal-blue surfaces. */
 body[data-useful-tools-theme="inuyasha"] {
   --ut-theme-art: url("__UT_THEME_SCENE__");
-  --ut-q-sea: #2f6f8f;
-  --ut-q-accent: #2f6f8f;
-  --ut-q-accent-hover: #245a75;
-  --ut-q-sea-hover: #245a75;
-  --ut-q-sidebar-hover: #e2eff4;
-  --ut-q-sidebar-active-accent: #c4e0ea;
+  --ut-q-sea: #2f7fbf;
+  --ut-q-accent: #2f7fbf;
+  --ut-q-accent-hover: #256a9f;
+  --ut-q-sea-hover: #256a9f;
+  --ut-q-sidebar-hover: #e4eefb;
+  --ut-q-sidebar-active-accent: #cfe0f5;
   --ut-q-ink: #1f3340;
   --ut-q-secondary: #4a6472;
   --ut-q-muted: #5b7583;
@@ -14,15 +14,15 @@ body[data-useful-tools-theme="inuyasha"] {
   --ut-q-surface: #ffffff;
   --ut-q-raised: #eff6fa;
   --ut-q-sidebar: #e8f2f7;
-  --ut-q-selected: #d8eaf2;
+  --ut-q-selected: #dfeaf7;
   --ut-q-line: #d5e4ec;
   --ut-q-mist: rgba(120, 165, 185, .11);
   --ut-q-shadow: rgba(24, 54, 70, .09);
   --ut-q-shadow-float: rgba(24, 54, 70, .14);
   --ut-q-tab-fill: #eaf4f9;
-  --ut-q-tab-ink: #2b6382;
+  --ut-q-tab-ink: #2a6ba8;
   --ut-q-tab-line: rgba(28, 48, 60, .11);
-  --ut-q-focus-line: rgba(47, 111, 143, .38);
+  --ut-q-focus-line: rgba(47, 127, 191, .38);
   --ut-q-paper: rgba(249, 252, 254, .93);
   --ut-q-chrome: rgba(232, 242, 247, .95);
   --ut-q-sidebar-wash: rgba(232, 242, 247, .88);
@@ -33,7 +33,7 @@ body[data-useful-tools-theme="inuyasha"] {
   --ut-q-composer-dock: rgba(246, 251, 253, .20);
   --ut-q-stat-fill: rgba(243, 249, 252, .94);
   --ut-q-task-fill: rgba(248, 252, 254, .98);
-  --ut-q-task-line: rgba(47, 111, 143, .18);
+  --ut-q-task-line: rgba(47, 127, 191, .18);
   --ut-q-sky-glow: rgba(147, 197, 220, .22);
   --ut-q-sand-glow: rgba(238, 170, 190, .16);
 
@@ -50,9 +50,9 @@ body[data-useful-tools-theme="inuyasha"] {
   --dsw-alias-button-ghost-active-border: #b9d0db;
   --dsw-alias-button-ghost-active-fill: #edf5f9;
   --dsw-alias-interactive-bg-hover: rgba(38, 72, 88, .055);
-  --dsw-alias-interactive-bg-hover-accent: rgba(47, 111, 143, .09);
+  --dsw-alias-interactive-bg-hover-accent: rgba(47, 127, 191, .09);
   --dsw-alias-interactive-bg-hover-solid: #edf4f8;
-  --dsw-alias-interactive-bg-active: rgba(47, 111, 143, .105);
+  --dsw-alias-interactive-bg-active: rgba(47, 127, 191, .105);
   --dsw-alias-scrollbar-bg-l1: #cddde5;
   --dsw-alias-scrollbar-bg-l2: #c5d7e0;
   --dsw-alias-scrollbar-hover-l1: #afc6d2;
@@ -66,12 +66,12 @@ body[data-useful-tools-theme="inuyasha"] {
 }
 
 body[data-useful-tools-theme="inuyasha"][data-ds-dark-theme] {
-  --ut-q-sea: #8fc6dd;
-  --ut-q-accent: #8fc6dd;
-  --ut-q-accent-hover: #b0d9ea;
-  --ut-q-sea-hover: #b0d9ea;
+  --ut-q-sea: #8ec2ee;
+  --ut-q-accent: #8ec2ee;
+  --ut-q-accent-hover: #b0d8f5;
+  --ut-q-sea-hover: #b0d8f5;
   --ut-q-sidebar-hover: #26353d;
-  --ut-q-sidebar-active-accent: #36505d;
+  --ut-q-sidebar-active-accent: #36536e;
   --ut-q-ink: #e9f2f6;
   --ut-q-secondary: #bcccd4;
   --ut-q-muted: #a2b5bf;
@@ -79,7 +79,7 @@ body[data-useful-tools-theme="inuyasha"][data-ds-dark-theme] {
   --ut-q-surface: #202b32;
   --ut-q-raised: #29363e;
   --ut-q-sidebar: #19282f;
-  --ut-q-selected: #234450;
+  --ut-q-selected: #233c55;
   --ut-q-line: #3a4b54;
   --ut-q-paper: rgba(23, 31, 37, .90);
   --ut-q-chrome: rgba(23, 39, 46, .95);
@@ -91,12 +91,12 @@ body[data-useful-tools-theme="inuyasha"][data-ds-dark-theme] {
   --ut-q-composer-dock: rgba(28, 47, 55, .22);
   --ut-q-stat-fill: rgba(30, 48, 56, .94);
   --ut-q-task-fill: rgba(30, 46, 54, .98);
-  --ut-q-task-line: rgba(143, 198, 221, .24);
+  --ut-q-task-line: rgba(142, 194, 238, .24);
   --ut-q-sky-glow: rgba(72, 125, 150, .16);
   --ut-q-sand-glow: rgba(150, 100, 120, .10);
   --ut-q-tab-fill: #2c3c44;
   --ut-q-tab-ink: #c3e2ef;
-  --ut-q-focus-line: rgba(143, 198, 221, .40);
+  --ut-q-focus-line: rgba(142, 194, 238, .40);
 
   --dsw-alias-bg-layer-1: #1c262c;
   --dsw-alias-bg-module-platform: #243139;
@@ -109,8 +109,8 @@ body[data-useful-tools-theme="inuyasha"][data-ds-dark-theme] {
   --dsw-alias-button-primary-fill: #a8d4e6;
   --dsw-alias-button-primary-hover: #c2e2ef;
   --dsw-alias-button-primary-dimmed: #2d4149;
-  --dsw-alias-button-info-fill: #2f6f8f;
-  --dsw-alias-button-info-hover: #245a75;
+  --dsw-alias-button-info-fill: #2f7fbf;
+  --dsw-alias-button-info-hover: #256a9f;
   --dsw-alias-button-floating-hover: #2a3941;
   --dsw-alias-button-ghost-active-border: #4e6773;
   --dsw-alias-button-ghost-active-fill: #2b3d46;

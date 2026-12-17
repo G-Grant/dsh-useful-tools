@@ -58,6 +58,9 @@ body[data-useful-tools-theme] [data-slot="sidebar.workspaces"] [data-row-key^="s
   box-shadow: inset 3px 0 var(--ut-q-accent);
   border-radius: 10px;
 }
+body[data-useful-tools-theme] [data-slot="sidebar.workspaces"] [data-row-key^="session:"] {
+  padding-inline-start: calc(28px + var(--dsh-workspace-indent, 0px));
+}
 body[data-useful-tools-theme] [data-slot="main.conversation"] > [data-phase] {
   --ut-q-canvas-wash: radial-gradient(ellipse at 18% 0%, var(--ut-q-sky-glow), transparent 65%), radial-gradient(ellipse at 90% 10%, var(--ut-q-sand-glow), transparent 58%), linear-gradient(var(--ut-q-art-wash), var(--ut-q-art-wash));
   --ut-q-canvas-image: var(--ut-q-canvas-wash), var(--ut-theme-art);

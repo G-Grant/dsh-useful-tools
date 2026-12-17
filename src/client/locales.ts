@@ -8,10 +8,6 @@ const zh = {
   'settings.loading': '正在读取配置…',
   'settings.readOnly': '当前配置不可修改。',
   'settings.saveFailed': '保存失败，请重试。',
-  'theme.snow': '雪林',
-  'theme.snow.description': '雾雪松林、留白与清透的冷灰蓝。',
-  'theme.lake': '湖山',
-  'theme.lake.description': '暮色雪山、翡翠湖面与松林倒影。',
   'theme.inuyasha': '犬夜叉',
   'theme.inuyasha.description': '蓝天白云、樱花草地，明亮通透的青蓝色调。',
 } as const
@@ -28,10 +24,6 @@ export const en: Record<SettingsKey, string> = {
   'settings.loading': 'Loading settings…',
   'settings.readOnly': 'These settings are read-only.',
   'settings.saveFailed': 'Could not save. Please try again.',
-  'theme.snow': 'Snow Pines',
-  'theme.snow.description': 'Snow-dusted pines, open whitespace and airy blue-grays.',
-  'theme.lake': 'Alpine Lake',
-  'theme.lake.description': 'Twilight peaks, an emerald lake and reflected pine forest.',
   'theme.inuyasha': 'Inuyasha',
   'theme.inuyasha.description': 'Blue sky, blossoms and meadow in bright, airy teal-blue tones.',
 }

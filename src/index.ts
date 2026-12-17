@@ -7,20 +7,17 @@ import type { Context, Volatile } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
 import type {} from '@deepseek-ai/dsh-settings'
 import { childProcessExec } from './git.js'
+import { installCurrentSessionChanges } from './current-session-changes.js'
 import { registerWorktreeWorkspaces, type WorkspaceRegistrar } from './discover-worktrees.js'
 
 export const name = 'dsh-useful-tools'
 export const inject = []
 
-export const THEME_IDS = ['snow', 'lake', 'inuyasha'] as const
+export const THEME_IDS = ['inuyasha'] as const
 export type ThemeId = (typeof THEME_IDS)[number]
-/** Retired ids kept readable so an existing profile can load and fall back to snow. */
-const RETIRED_THEME_IDS = ['ocean', 'bloom', 'bluefish', 'energy-clash'] as const
-type StoredThemeId = ThemeId | (typeof RETIRED_THEME_IDS)[number]
-
 export interface Config {
-  /** Active skin; absent inherits `snow`. */
-  qThemeId?: Volatile<StoredThemeId> | StoredThemeId
+  /** Active skin; absent inherits `inuyasha`. */
+  qThemeId?: Volatile<ThemeId> | ThemeId
   /** Convert long pasted text into an attachment; absent = on. */
   pastedTextEnabled?: Volatile<boolean> | boolean
 }
@@ -29,8 +26,7 @@ export interface Config {
 export const Config: z = z.object({
   qThemeId: z.union([
     ...THEME_IDS.map(id => z.const(id)),
-    ...RETIRED_THEME_IDS.map(id => z.const(id)),
-  ]).default('snow').volatile(),
+  ]).default('inuyasha').volatile(),
   pastedTextEnabled: z.boolean().default(true).volatile(),
 })
 
@@ -45,7 +41,7 @@ function readVolatile<T>(value: Volatile<T> | T | undefined): T | undefined {
 /** Reject invalid field values before defaults can hide them. */
 export function validateConfig(config: Config): void {
   const skin = readVolatile(config.qThemeId)
-  if (skin !== undefined && !(THEME_IDS as readonly string[]).includes(skin) && !(RETIRED_THEME_IDS as readonly string[]).includes(skin)) {
+  if (skin !== undefined && !(THEME_IDS as readonly string[]).includes(skin)) {
     throw new Error(`UsefulToolsConfig: "qThemeId" must be one of ${THEME_IDS.join(', ')}`)
   }
   const enabled = readVolatile(config.pastedTextEnabled)
@@ -75,4 +71,6 @@ export function apply(ctx: Context, config: Config = {}): void {
       return () => {}
     }, 'useful-tools: discover project worktrees')
   })
+
+  installCurrentSessionChanges(ctx)
 }

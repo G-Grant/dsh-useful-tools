@@ -1,4 +1,4 @@
-export const THEME_IDS = ['snow', 'lake', 'inuyasha'] as const
+export const THEME_IDS = ['inuyasha'] as const
 export type ThemeId = (typeof THEME_IDS)[number]
 
 /** Settings owned by this plugin; booleans are on unless explicitly disabled. */
@@ -12,5 +12,5 @@ export function isThemeId(value: unknown): value is ThemeId {
 }
 
 export function themeIdOf(value: SettingsValue | undefined): ThemeId {
-  return isThemeId(value?.qThemeId) ? value.qThemeId : 'snow'
+  return isThemeId(value?.qThemeId) ? value.qThemeId : 'inuyasha'
 }

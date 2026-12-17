@@ -1,10 +1,8 @@
 import type { ConfigForm } from '@deepseek-ai/dsh-client-ui-settings/client'
 import { INUYASHA_ART_DATA_URL } from './inuyasha-art.ts'
 import { themeIdOf, type SettingsValue, type ThemeId } from './config.ts'
-import { ALPINE_LAKE_DATA_URL, SNOW_FOREST_DATA_URL } from './unsplash-art.ts'
 import sharedCss from './q-theme.css'
 import inuyashaCss from './themes/inuyasha.css'
-import lakeCss from './themes/lake.css'
 import paletteCss from './themes/palette.css'
 
 export interface ThemeSkin {
@@ -17,13 +15,6 @@ export interface ThemeSkin {
 
 /** Every selectable skin, in gallery order. Artwork doubles as its real preview. */
 export const THEMES: readonly ThemeSkin[] = [
-  {
-    id: 'snow', preview: SNOW_FOREST_DATA_URL, art: SNOW_FOREST_DATA_URL,
-    css: 'body[data-useful-tools-theme="snow"] { --ut-theme-art: url("__UT_THEME_SCENE__"); }',
-  },
-  {
-    id: 'lake', preview: ALPINE_LAKE_DATA_URL, art: ALPINE_LAKE_DATA_URL, css: lakeCss,
-  },
   {
     id: 'inuyasha', preview: INUYASHA_ART_DATA_URL, art: INUYASHA_ART_DATA_URL, css: inuyashaCss,
   },

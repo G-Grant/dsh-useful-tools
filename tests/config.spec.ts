@@ -9,22 +9,19 @@ function resolved(value: unknown): unknown {
 }
 
 describe('theme settings', () => {
-  it('offers the same skins on the host and client', () => {
+  it('offers the same single skin on the host and client', () => {
     expect(HOST_THEME_IDS).toEqual(THEME_IDS)
-    expect(THEME_IDS).not.toContain('ocean')
+    expect(THEME_IDS).toEqual(['inuyasha'])
   })
 
-  it('defaults to snow and falls back from a retired or unknown id', () => {
-    expect(themeIdOf(undefined)).toBe('snow')
-    expect(themeIdOf({ qThemeId: 'ocean' as never })).toBe('snow')
-    expect(themeIdOf({ qThemeId: 'unknown' as never })).toBe('snow')
+  it('defaults to inuyasha and falls back from an unknown id', () => {
+    expect(themeIdOf(undefined)).toBe('inuyasha')
+    expect(themeIdOf({ qThemeId: 'unknown' as never })).toBe('inuyasha')
     for (const id of THEME_IDS) expect(themeIdOf({ qThemeId: id })).toBe(id)
   })
 
-  it('accepts the retired profile value so it can migrate, and rejects unknown values', () => {
-    expect(resolved(Config({ qThemeId: 'ocean' }).qThemeId)).toBe('ocean')
-    expect(resolved(Config({}).qThemeId)).toBe('snow')
-    expect(() => validateConfig({ qThemeId: 'ocean' })).not.toThrow()
+  it('defaults the host field and rejects unknown values', () => {
+    expect(resolved(Config({}).qThemeId)).toBe('inuyasha')
     expect(() => validateConfig({ qThemeId: 'unknown' as never })).toThrow(/qThemeId/)
   })
 })
