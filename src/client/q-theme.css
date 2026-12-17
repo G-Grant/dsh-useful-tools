@@ -88,3 +88,89 @@ body[data-useful-tools-theme] [data-slot="main.conversation"] > [data-phase="her
 body[data-useful-tools-theme] [data-home-whale] {
   display: none !important;
 }
+
+/* Composer focus glow: only the focused send box lights up, in the skin accent. */
+body[data-useful-tools-theme] [data-composer-card] {
+  transition: box-shadow .18s ease;
+}
+body[data-useful-tools-theme] [data-composer-card]:focus-within {
+  box-shadow:
+    var(--dsw-elevation-soft),
+    0 0 0 1px var(--ut-q-accent),
+    0 0 12px color-mix(in srgb, var(--ut-q-accent) 58%, transparent);
+}
+
+/* Markdown tables: the shell draws 0.5px borders at ~10% opacity, which vanish
+   over the skin art. Give every conversation table an opaque card surface (no
+   art bleed-through), a full border, a tinted header, vertical dividers and
+   zebra rows so the grid reads at a glance. */
+body[data-useful-tools-theme] [data-slot="main.conversation"] table {
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid var(--ut-q-line);
+  border-radius: 12px;
+  background: var(--ut-q-surface);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ut-q-ink) 10%, transparent);
+  margin: 6px 0;
+}
+body[data-useful-tools-theme] [data-slot="main.conversation"] th,
+body[data-useful-tools-theme] [data-slot="main.conversation"] td {
+  border-right: 1px solid var(--ut-q-line);
+  border-bottom: 1px solid var(--ut-q-line);
+  padding: 12px 16px;
+  vertical-align: top;
+  line-height: 1.65;
+}
+body[data-useful-tools-theme] [data-slot="main.conversation"] th {
+  background: color-mix(in srgb, var(--ut-q-accent) 12%, var(--ut-q-surface));
+  color: var(--ut-q-ink);
+  font-weight: 600;
+  text-align: left;
+}
+body[data-useful-tools-theme] [data-slot="main.conversation"] th:first-child,
+body[data-useful-tools-theme] [data-slot="main.conversation"] td:first-child {
+  padding-left: 16px;
+}
+body[data-useful-tools-theme] [data-slot="main.conversation"] th:last-child,
+body[data-useful-tools-theme] [data-slot="main.conversation"] td:last-child {
+  border-right: none;
+  padding-right: 16px;
+}
+body[data-useful-tools-theme] [data-slot="main.conversation"] tbody tr:last-child td {
+  border-bottom: none;
+}
+body[data-useful-tools-theme] [data-slot="main.conversation"] tbody tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--ut-q-selected) 55%, var(--ut-q-surface));
+}
+
+/* Pasted anchors (#图片N / #粘贴的文本N): render the composer chip as a solid pill tag. */
+body[data-useful-tools-theme] [data-composer-card] [title^="#图片"],
+body[data-useful-tools-theme] [data-composer-card] [title^="#粘贴的文本"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  padding: 1px 8px;
+  border: 1px solid color-mix(in srgb, var(--ut-q-accent) 34%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ut-q-accent) 14%, var(--ut-q-surface));
+  color: var(--ut-q-accent-hover);
+  font-size: 0.92em;
+  line-height: 1.5;
+  vertical-align: baseline;
+}
+body[data-useful-tools-theme] [data-composer-card] [title^="#图片"] svg,
+body[data-useful-tools-theme] [data-composer-card] [title^="#粘贴的文本"] svg {
+  display: none;
+}
+
+/*
+ * "Back to bottom" button: the shell pins it to the far right of the composer
+ * strip (justify-content:flex-end + composer side clearance). Center it above
+ * the composer instead.
+ */
+body[data-useful-tools-theme] [class*="_toBottomSlot"] {
+  justify-content: center;
+  padding-right: 0;
+  padding-left: 0;
+}

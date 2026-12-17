@@ -1,7 +1,7 @@
 {
   "name": "dsh-useful-tools",
-  "version": "0.3.0",
-  "description": "DeepSeek Harness 插件：设置页提供主题皮肤预览切换与长文本转附件开关，并自动将已有 Worktree 归入工作区子目录。",
+  "version": "0.4.0",
+  "description": "DeepSeek Harness 插件：主题皮肤、输入增强（长文本/图片粘贴转附件与锚点引用）、侧栏工作区一键展开/折叠，并把已有 Worktree 自动归入工作区子目录。",
   "keywords": [
     "dsh",
     "deepseek",
