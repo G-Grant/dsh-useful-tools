@@ -13,10 +13,10 @@ import { registerWorktreeWorkspaces, type WorkspaceRegistrar } from './discover-
 export const name = 'dsh-useful-tools'
 export const inject = []
 
-export const THEME_IDS = ['inuyasha'] as const
+export const THEME_IDS = ['none', 'inuyasha', 'great-wall', 'frost-archer'] as const
 export type ThemeId = (typeof THEME_IDS)[number]
 export interface Config {
-  /** Active skin; absent inherits `inuyasha`. */
+  /** Active skin; absent means no skin. */
   qThemeId?: Volatile<ThemeId> | ThemeId
   /** Convert long pasted text into an attachment; absent = on. */
   pastedTextEnabled?: Volatile<boolean> | boolean
@@ -26,7 +26,7 @@ export interface Config {
 export const Config: z = z.object({
   qThemeId: z.union([
     ...THEME_IDS.map(id => z.const(id)),
-  ]).default('inuyasha').volatile(),
+  ]).default('none').volatile(),
   pastedTextEnabled: z.boolean().default(true).volatile(),
 })
 

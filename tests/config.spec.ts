@@ -9,19 +9,20 @@ function resolved(value: unknown): unknown {
 }
 
 describe('theme settings', () => {
-  it('offers the same single skin on the host and client', () => {
+  it('offers the same skins on the host and client', () => {
     expect(HOST_THEME_IDS).toEqual(THEME_IDS)
-    expect(THEME_IDS).toEqual(['inuyasha'])
+    expect(THEME_IDS).toEqual(['none', 'inuyasha', 'great-wall', 'frost-archer'])
   })
 
-  it('defaults to inuyasha and falls back from an unknown id', () => {
-    expect(themeIdOf(undefined)).toBe('inuyasha')
-    expect(themeIdOf({ qThemeId: 'unknown' as never })).toBe('inuyasha')
+  it('defaults to no skin and falls back from an unknown id', () => {
+    expect(themeIdOf(undefined)).toBe('none')
+    expect(themeIdOf({ qThemeId: 'unknown' as never })).toBe('none')
+    expect(themeIdOf({ qThemeId: 'none' })).toBe('none')
     for (const id of THEME_IDS) expect(themeIdOf({ qThemeId: id })).toBe(id)
   })
 
   it('defaults the host field and rejects unknown values', () => {
-    expect(resolved(Config({}).qThemeId)).toBe('inuyasha')
+    expect(resolved(Config({}).qThemeId)).toBe('none')
     expect(() => validateConfig({ qThemeId: 'unknown' as never })).toThrow(/qThemeId/)
   })
 })
